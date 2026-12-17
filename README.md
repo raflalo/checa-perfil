@@ -24,7 +24,7 @@ checa-perfil/
 
 ## Como rodar a API
 
-Requisitos: Python 3.11 ou superior.
+Requisitos: Python 3.12 ou superior (o numpy da versão usada não instala em versões anteriores).
 
 Na pasta `api`, crie e ative um ambiente virtual.
 
