@@ -1,0 +1,19 @@
+# Ambiente Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Banco local do histórico
+api/database/
+*.sqlite3
+
+# Variáveis de ambiente
+.env
+
+# Sistema e editores
+.DS_Store
+.vscode/
+.idea/
