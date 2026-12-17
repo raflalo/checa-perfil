@@ -6,7 +6,7 @@ from flask_openapi3 import Info, OpenAPI, Tag
 
 from logger import logger
 from model import PASTA_API, Analise, Pipeline, PreProcessador, Session, pseudonimiza
-from schemas import (AnaliseBuscaSchema, AnaliseDelSchema, AnaliseSchema, AnaliseViewSchema, ErrorSchema,
+from schemas import (AnaliseBuscaSchema, AnaliseDelSchema, AnaliseSchema, AnaliseViewSchema, ErroSchema,
                      ListagemAnalisesSchema, apresenta_analise, apresenta_analises)
 
 info = Info(title="Checa Perfil API", version="1.0.0")
@@ -29,7 +29,7 @@ def home():
 
 
 @app.post("/analise", tags=[analise_tag],
-          responses={"200": AnaliseViewSchema, "400": ErrorSchema})
+          responses={"200": AnaliseViewSchema, "400": ErroSchema})
 def analisa_perfil(form: AnaliseSchema):
     """Analisa um perfil e diz se ele parece falso ou real.
 
@@ -70,7 +70,7 @@ def lista_analises():
 
 
 @app.delete("/analise", tags=[analise_tag],
-            responses={"200": AnaliseDelSchema, "404": ErrorSchema})
+            responses={"200": AnaliseDelSchema, "404": ErroSchema})
 def remove_analise(query: AnaliseBuscaSchema):
     """Remove uma análise do histórico pelo id."""
     session = Session()

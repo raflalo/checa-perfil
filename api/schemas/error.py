@@ -1,7 +1,7 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 
-class ErrorSchema(BaseModel):
-    """Formato das mensagens de erro da API."""
+class ErroSchema(BaseModel):
+    """Resposta da API quando a requisição não pode ser atendida."""
 
-    mensagem: str
+    mensagem: str = Field(description="Explicação do erro para quem chamou a API")
