@@ -13,15 +13,15 @@ import pytest
 
 from model import PASTA_API, Avaliador, Carregador, Pipeline
 
-# Limites definidos a partir do resultado no notebook (acurácia 0,863, precisão 0,903
-# e recall 0,812 no teste), arredondados para baixo e com uns 5 pontos de folga.
+# Limites definidos a partir do resultado no notebook (acurácia 0,878, precisão 0,871
+# e recall 0,884 no teste), arredondados para baixo e com uns 7 pontos de folga.
 # O teste tem 139 perfis, então cada erro muda as métricas em quase 1 ponto: a folga
 # evita reprovar o modelo por pouca coisa, mas um modelo claramente pior não passa.
 LIMITE_ACURACIA = 0.80
 # Precisão da classe "falso": evita marcar perfis reais como falsos
-LIMITE_PRECISAO_FALSO = 0.85
+LIMITE_PRECISAO_FALSO = 0.80
 # Recall da classe "falso": evita um modelo que quase nunca acusa perfil falso
-LIMITE_RECALL_FALSO = 0.75
+LIMITE_RECALL_FALSO = 0.80
 
 MODELO_PATH = os.environ.get("MODELO_PATH", "MachineLearning/pipelines/checa_perfil_pipeline.pkl")
 X_PATH = os.path.join(PASTA_API, "MachineLearning/data/golden_X_test.csv")

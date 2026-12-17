@@ -77,7 +77,7 @@ pytest -v
 
 São três arquivos:
 
-- `test_modelo.py`: avalia o modelo no conjunto de teste separado no notebook (que o modelo não viu no treino) e exige acurácia de pelo menos 0,80, precisão da classe "falso" de pelo menos 0,85 e recall da classe "falso" de pelo menos 0,75. Os limites e o motivo de cada um estão comentados no arquivo.
+- `test_modelo.py`: avalia o modelo no conjunto de teste separado no notebook (que o modelo não viu no treino) e exige acurácia, precisão e recall da classe "falso" de pelo menos 0,80. Os limites e o motivo de cada um estão comentados no arquivo.
 - `test_preprocessador.py`: testa o cálculo dos atributos a partir dos dados do perfil, com classes de equivalência e valores limite.
 - `test_api.py`: testa as rotas, a validação de entrada e se o histórico não guarda o @.
 
@@ -91,7 +91,7 @@ Os três testes falham, que é o esperado.
 
 ## Modelo
 
-No notebook comparei KNN, Árvore de Classificação, Naive Bayes e SVM, com os dados originais, padronizados e normalizados, usando pipelines e validação cruzada. Depois otimizei os hiperparâmetros com GridSearch. O escolhido foi uma árvore de decisão (profundidade máxima 5), com 92,2% de acurácia média na validação cruzada e, no conjunto de teste, 86,3% de acurácia e 90,3% de precisão na classe "falso".
+No notebook comparei KNN, Árvore de Classificação, Naive Bayes e SVM, com os dados originais, padronizados e normalizados, usando pipelines e validação cruzada. Depois otimizei os hiperparâmetros com GridSearch. O escolhido foi uma árvore de decisão, com 93,3% de acurácia média na validação cruzada (10 partes) e, no conjunto de teste, 87,8% de acurácia, 87,1% de precisão e 88,4% de recall na classe "falso".
 
 O modelo é carregado uma vez quando a API sobe. Para trocar de modelo basta mudar `MODELO_PATH`, mas o novo modelo só deve ir para a aplicação se passar no `test_modelo.py`.
 
