@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checa Perfil</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topo">
+    <h1 class="logo">Checa Perfil</h1>
+    <p class="subtitulo">Descubra se um perfil do Instagram tem cara de fake.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <form id="form-perfil" novalidate>
+        <div class="perfil-cabecalho">
+          <label class="foto" title="Clique para marcar se o perfil tem foto">
+            <input type="checkbox" id="tem_foto" name="tem_foto">
+            <span class="foto-circulo"><span class="foto-texto" id="foto-texto">sem foto</span></span>
+          </label>
+
+          <div class="contadores">
+            <label>
+              <input type="number" id="publicacoes" name="publicacoes" min="0" value="0" required>
+              <span>publicações</span>
+            </label>
+            <label>
+              <input type="number" id="seguidores" name="seguidores" min="0" value="0" required>
+              <span>seguidores</span>
+            </label>
+            <label>
+              <input type="number" id="seguindo" name="seguindo" min="0" value="0" required>
+              <span>seguindo</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="usuario">Nome de usuário</label>
+          <div class="usuario">
+            <span>@</span>
+            <input type="text" id="usuario" name="usuario" maxlength="30" placeholder="usuario" required>
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="nome">Nome</label>
+          <input type="text" id="nome" name="nome" maxlength="64" placeholder="Nome que aparece no perfil">
+        </div>
+
+        <div class="campo">
+          <label for="bio">Bio</label>
+          <textarea id="bio" name="bio" maxlength="150" rows="3"></textarea>
+          <small class="contador-bio"><span id="tamanho-bio">0</span>/150</small>
+        </div>
+
+        <div class="opcoes">
+          <label class="chave"><input type="checkbox" id="tem_link" name="tem_link"> Tem link na bio</label>
+          <label class="chave"><input type="checkbox" id="privado" name="privado"> Conta privada</label>
+        </div>
+
+        <div class="exemplos">
+          <button type="button" class="botao-secundario" id="exemplo-suspeito">Exemplo: perfil suspeito</button>
+          <button type="button" class="botao-secundario" id="exemplo-real">Exemplo: perfil real</button>
+        </div>
+
+        <button type="submit" class="botao-principal">Analisar perfil</button>
+        <p class="erro" id="erro" hidden></p>
+      </form>
+    </section>
+
+    <section class="card resultado" id="resultado" hidden>
+      <p class="selo" id="selo"></p>
+      <div class="barra"><div class="barra-preenchida" id="barra"></div></div>
+      <p class="confianca">Confiança do modelo: <strong id="confianca"></strong></p>
+      <p class="aviso">É uma estimativa. Não use como única prova para denunciar ou bloquear alguém.</p>
+    </section>
+
+    <section class="card">
+      <h2>Histórico</h2>
+      <p class="nota">O @ não é guardado. Cada perfil aparece só por um identificador pseudonimizado.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Identificador</th>
+            <th>Seguidores</th>
+            <th>Resultado</th>
+            <th>Data</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="historico"></tbody>
+      </table>
+      <p class="nota" id="historico-vazio">Nenhuma análise ainda.</p>
+    </section>
+  </main>
+
+  <script src="scripts.js"></script>
+</body>
+</html>
